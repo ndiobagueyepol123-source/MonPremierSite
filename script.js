@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Form submit avec SweetAlert2
+    // Form submit avec WhatsApp
     const contactForm = document.getElementById('contact-form');
     contactForm.addEventListener('submit', (e) => {
         e.preventDefault(); // Empêche le rechargement de la page
@@ -71,17 +71,40 @@ document.addEventListener('DOMContentLoaded', () => {
         const submitBtn = contactForm.querySelector('button[type="submit"]');
         const originalText = submitBtn.innerText;
         
-        // État de chargement
-        submitBtn.innerText = 'Envoi en cours...';
+        // Récupération des valeurs du formulaire
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const serviceSelect = document.getElementById('service');
+        const service = serviceSelect.options[serviceSelect.selectedIndex].text;
+        const message = document.getElementById('message').value;
+
+        // Construction du message WhatsApp
+        let whatsappMessage = `*Nouvelle demande de livraison !* 📦\n\n`;
+        whatsappMessage += `*Nom :* ${name}\n`;
+        whatsappMessage += `*Téléphone :* ${phone}\n`;
+        whatsappMessage += `*Service :* ${service}\n`;
+        
+        if (message.trim() !== '') {
+            whatsappMessage += `*Détails additionnels :* ${message}\n`;
+        }
+        
+        // Encodage de l'URL avec votre numéro
+        const whatsappUrl = `https://wa.me/221775065775?text=${encodeURIComponent(whatsappMessage)}`;
+
+        // État de chargement visuel
+        submitBtn.innerText = 'Redirection WhatsApp...';
         submitBtn.disabled = true;
         submitBtn.style.opacity = '0.7';
         
-        // Simulation d'un appel réseau (ex: vers un backend)
+        // Petit délai pour l'expérience utilisateur
         setTimeout(() => {
             // Remet le bouton à son état normal
             submitBtn.innerText = originalText;
             submitBtn.disabled = false;
             submitBtn.style.opacity = '1';
+            
+            // Ouvre WhatsApp dans un nouvel onglet (ou l'application mobile)
+            window.open(whatsappUrl, '_blank');
             
             // Ferme notre modal
             closeModal();
@@ -89,14 +112,14 @@ document.addEventListener('DOMContentLoaded', () => {
             
             // Affiche la popup de succès SweetAlert2
             Swal.fire({
-                title: 'Demande envoyée !',
-                text: 'Notre équipe vous contactera dans les plus brefs délais.',
+                title: 'Redirection en cours !',
+                text: 'Votre application WhatsApp va s\'ouvrir avec les informations de votre course.',
                 icon: 'success',
                 confirmButtonColor: '#ff6b00', // Couleur de la marque
-                confirmButtonText: 'Génial !'
+                confirmButtonText: 'Parfait !'
             });
             
-        }, 1500);
+        }, 800);
     });
 
     // Smooth scroll for anchor links
