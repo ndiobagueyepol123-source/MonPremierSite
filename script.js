@@ -1,4 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Initialisation de la librairie d'animation AOS
+    AOS.init({
+        duration: 800, // Durée de l'animation en ms
+        once: true,    // L'animation ne se joue qu'une seule fois en descendant
+        offset: 100    // Déclenche l'animation un peu avant que l'élément soit visible
+    });
+
     // Header scroll effect
     const header = document.querySelector('header');
     
@@ -56,29 +63,39 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Form submit
+    // Form submit avec SweetAlert2
     const contactForm = document.getElementById('contact-form');
     contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
+        e.preventDefault(); // Empêche le rechargement de la page
         
         const submitBtn = contactForm.querySelector('button[type="submit"]');
         const originalText = submitBtn.innerText;
         
+        // État de chargement
         submitBtn.innerText = 'Envoi en cours...';
+        submitBtn.disabled = true;
         submitBtn.style.opacity = '0.7';
         
-        // Simulate network request
+        // Simulation d'un appel réseau (ex: vers un backend)
         setTimeout(() => {
-            submitBtn.innerText = 'Demande envoyée !';
-            submitBtn.style.backgroundColor = '#28a745';
+            // Remet le bouton à son état normal
+            submitBtn.innerText = originalText;
+            submitBtn.disabled = false;
             submitBtn.style.opacity = '1';
             
-            setTimeout(() => {
-                closeModal();
-                contactForm.reset();
-                submitBtn.innerText = originalText;
-                submitBtn.style.backgroundColor = '';
-            }, 2000);
+            // Ferme notre modal
+            closeModal();
+            contactForm.reset();
+            
+            // Affiche la popup de succès SweetAlert2
+            Swal.fire({
+                title: 'Demande envoyée !',
+                text: 'Notre équipe vous contactera dans les plus brefs délais.',
+                icon: 'success',
+                confirmButtonColor: '#ff6b00', // Couleur de la marque
+                confirmButtonText: 'Génial !'
+            });
+            
         }, 1500);
     });
 

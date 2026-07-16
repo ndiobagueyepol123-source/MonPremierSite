@@ -778,7 +778,7 @@ footer {
     padding: 10px 24px 10px 10px;
     border-radius: 50px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05);
-    z-index: 9999;
+    z-index: 1500;
     text-decoration: none;
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     border: 1px solid rgba(0, 0, 0, 0.05);
@@ -873,6 +873,21 @@ footer {
     }
     .steps-grid::before {
         display: none;
+    }
+    .chat-bubble {
+        bottom: auto;
+        top: 80px;
+        right: 15px;
+        padding: 6px 16px 6px 6px;
+    }
+    .chat-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1.2rem;
+        margin-right: 10px;
+    }
+    .chat-text {
+        font-size: 0.9rem;
     }
 }
 

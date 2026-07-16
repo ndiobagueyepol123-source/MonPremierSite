@@ -10,6 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Librairie AOS (Animate On Scroll) pour les animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -33,7 +35,7 @@
         <!-- Hero Section -->
         <section class="hero">
             <div class="container hero-container">
-                <div class="hero-content">
+                <div class="hero-content" data-aos="fade-right">
                     <h1>La livraison la plus <span class="highlight">rapide</span> de Dakar</h1>
                     <p>Fiez-vous à Sunu Livraison pour acheminer vos colis en toute sécurité, où que vous soyez dans la
                         capitale. Rapidité, fiabilité et professionnalisme à chaque trajet.</p>
@@ -46,7 +48,7 @@
                             Appeler</a>
                     </div>
                 </div>
-                <div class="hero-image">
+                <div class="hero-image" data-aos="fade-left" data-aos-delay="200">
                     <img src="scooter.png" class="animated-scooter" alt="Moto de livraison Sunu Livraison">
                 </div>
             </div>
@@ -69,7 +71,7 @@
                     <p>En trois étapes simples, votre colis est entre de bonnes mains.</p>
                 </div>
                 <div class="steps-grid">
-                    <div class="step-card">
+                    <div class="step-card" data-aos="fade-up" data-aos-delay="100">
                         <div class="icon-wrapper">
                             <i class="fas fa-box"></i>
                             <span class="step-number">1</span>
@@ -105,7 +107,7 @@
                     <p>Des offres adaptées à tous vos besoins de livraison à Dakar.</p>
                 </div>
                 <div class="pricing-grid">
-                    <div class="pricing-card">
+                    <div class="pricing-card" data-aos="zoom-in" data-aos-delay="100">
                         <div class="pricing-header">
                             <h3>Standard</h3>
                             <div class="price">4 500 <span>FCFA</span></div>
@@ -118,7 +120,7 @@
                         </ul>
                         <button class="btn btn-outline-primary full-width contact-offer">Choisir Standard</button>
                     </div>
-                    <div class="pricing-card featured">
+                    <div class="pricing-card featured" data-aos="zoom-in" data-aos-delay="200">
                         <div class="badge">Populaire</div>
                         <div class="pricing-header">
                             <h3>Express</h3>
@@ -133,7 +135,7 @@
                         </ul>
                         <button class="btn btn-outline-primary full-width contact-offer">Choisir Express</button>
                     </div>
-                    <div class="pricing-card">
+                    <div class="pricing-card" data-aos="zoom-in" data-aos-delay="300">
                         <div class="pricing-header">
                             <h3>Business</h3>
                             <div class="price">Sur devis</div>
@@ -159,7 +161,7 @@
                     <p>Ils nous font confiance pour leurs livraisons quotidiennes.</p>
                 </div>
                 <div class="testimonials-grid">
-                    <div class="testimonial-card">
+                    <div class="testimonial-card" data-aos="flip-left" data-aos-delay="100">
                         <div class="rating">
                             <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
                                 class="fas fa-star"></i><i class="fas fa-star"></i>
@@ -264,8 +266,8 @@
             <div class="footer-col">
                 <h3>Contact</h3>
                 <ul class="contact-info">
-                    <li><i class="fas fa-map-marker-alt"></i> Point E, Dakar, Sénégal</li>
-                    <li><i class="fas fa-phone-alt"></i> +221 77 123 45 67</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Parcelles, Dakar, Sénégal</li>
+                    <li><i class="fas fa-phone-alt"></i> +221 77 506 57 75</li>
                     <li><i class="fas fa-envelope"></i> contact@sunulivraison.sn</li>
                 </ul>
             </div>
@@ -284,6 +286,11 @@
         </div>
     </footer>
 
+    <!-- Librairies externes JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Notre script -->
     <script src="script.js"></script>
 </body>
 
